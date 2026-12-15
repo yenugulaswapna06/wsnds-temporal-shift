@@ -1,0 +1,4 @@
+model,protocol,attack_prevalence,binary_macro_f1,balanced_accuracy,normal_recall,attack_recall,attack_precision,mcc
+RF-balanced,node-disjoint,0.0849,0.9896,0.9891,0.9983,0.9799,0.9819,0.9791
+RF-balanced,random,0.0842,0.9903,0.9898,0.9985,0.9811,0.9835,0.9806
+RF-balanced,temporal,0.2312,0.9926,0.9888,0.9999,0.9777,0.9997,0.9853

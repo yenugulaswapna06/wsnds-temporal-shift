@@ -1,0 +1,5 @@
+model,metric,random,temporal,gap,n,n_positive,p,at_floor
+RF-balanced,binary_macro_f1,0.9903,0.9926,-0.0023,10,0,0.002,True
+RF-balanced,balanced_accuracy,0.9898,0.9888,0.001,10,9,0.0039,False
+RF-balanced,mcc,0.9806,0.9853,-0.0047,10,0,0.002,True
+RF-balanced,attack_recall,0.9811,0.9777,0.0033,10,10,0.002,True

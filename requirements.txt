@@ -1,0 +1,8 @@
+# Only the recorded version is pinned. See ENVIRONMENT.md.
+scikit-learn==1.6.1
+
+# Versions used for the published run were not recorded.
+numpy
+pandas
+scipy
+matplotlib

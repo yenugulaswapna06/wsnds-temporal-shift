@@ -1,0 +1,85 @@
+# Temporal distribution shift in ML intrusion detection for LEACH-based WSNs
+
+Code and results for:
+
+> Y. Swapna, T. Kamalraj and R. Balakrishna, "Detection Survives, Attribution Does
+> Not: Temporal Distribution Shift in Machine-Learning Intrusion Detection for
+> LEACH-Based Wireless Sensor Networks." [CONFIRM: venue, year, DOI once accepted]
+
+The study evaluates six classifiers on the WSN-DS benchmark under three partitioning
+protocols — stratified random, node-disjoint and chronological — over ten seeds, and
+decomposes the resulting transfer gap into detection and attribution components.
+
+## What is here
+
+```
+code/        the scripts that produced the results, unmodified
+results/     every output file the scripts wrote, plus run_config.json
+data/        dataset provenance; the dataset itself is NOT redistributed
+docs/        mapping from output files to manuscript tables and figures
+```
+
+## Reproducing
+
+The dataset is not included (see `data/DATASETS.md`). Obtain WSN-DS, then:
+
+```bash
+pip install -r requirements.txt
+python code/wsnds_paper1_v3.py --csv /path/to/WSN-DS.csv --out ./results
+python code/E7_confusion.py      --csv /path/to/WSN-DS.csv --out ./results
+python code/E8_binary.py         --csv /path/to/WSN-DS.csv --out ./results
+python code/E9_prevalence_check.py                          --out ./results
+python code/E10_cut_and_accuracy.py --csv /path/to/WSN-DS.csv --out ./results
+python code/make_figures.py                                 --out ./results
+```
+
+Every script exposes a `run()` entry point and tolerates notebook arguments, so each
+can also be called directly from a Colab cell. The default paths in the source are the
+Google Drive locations used for the original runs; `--csv` and `--out` override them.
+Those defaults have deliberately not been edited, so that the released code is byte-
+identical to the code that produced the published results.
+
+Runtime: CPU only. No GPU is used or useful — the models are tree ensembles and linear
+classifiers on a 374,661 x 15 matrix, and a GPU would sit idle. The full pipeline takes
+roughly [CONFIRM: wall-clock time of the original run] on a standard Colab CPU runtime.
+
+## Recorded environment
+
+`results/run_config.json` records what was captured at run time:
+
+| Field | Value |
+|---|---|
+| Records | 374,661 |
+| Seeds | 0–9 (10 runs) |
+| Common classes | [0, 1, 3, 4] (Normal, Blackhole, Grayhole, Scheduling) |
+| Subsampling | none |
+| scikit-learn | 1.6.1 |
+
+Python, numpy, pandas and scipy versions were **not** recorded at run time, and the
+Colab runtime that produced the results has since been reimaged. They are therefore
+unknown and are not reconstructed here. See `ENVIRONMENT.md`.
+
+## Known gaps
+
+These are stated plainly rather than papered over.
+
+1. **No outputs for Tables 10, 11 and the accuracy column of Table 13.** These come
+   from `E10_cut_and_accuracy.py`, whose output files are absent from the archived run.
+   Re-run that script and add its outputs before the repository is cited as complete.
+2. **No partition indices.** The cached files in `results/e8_preds/` hold `y_true` and
+   `y_pred` only. Run `code/export_partitions.py` to regenerate the exact train/test
+   indices for every protocol and seed.
+3. **No clean-room re-run.** The code here is the code that produced the results, but it
+   has not been re-executed in a fresh environment to confirm it reproduces them. Do
+   this before release: run on a small `--sample` and compare against `results/`.
+4. **Environment partially unrecorded**, as above.
+
+## Licence
+
+[CONFIRM: choose a licence for the code — MIT and BSD-3-Clause are the usual choices
+for research code, and add the corresponding LICENSE file.] The dataset carries its own
+terms; see `data/DATASETS.md`.
+
+## Citation
+
+See `CITATION.cff`.

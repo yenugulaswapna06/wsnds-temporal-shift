@@ -1,0 +1,13 @@
+class_name,protocol,precision,recall,f1
+Blackhole,node-disjoint,0.9757,0.9898,0.9827
+Blackhole,random,0.9761,0.9886,0.9823
+Blackhole,temporal,0.9563,0.6039,0.7403
+Grayhole,node-disjoint,0.9821,0.9759,0.9789
+Grayhole,random,0.9827,0.9771,0.9799
+Grayhole,temporal,0.7887,0.9723,0.8709
+Normal,node-disjoint,0.9981,0.9983,0.9982
+Normal,random,0.9983,0.9985,0.9984
+Normal,temporal,0.9933,0.9999,0.9966
+Scheduling,node-disjoint,0.98,0.9206,0.9493
+Scheduling,random,0.9821,0.9248,0.9526
+Scheduling,temporal,0.9996,0.867,0.9286

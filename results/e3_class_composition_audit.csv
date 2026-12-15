@@ -1,0 +1,4 @@
+cut,n_train,n_test,test_n_Normal,train_n_Normal,test_n_Blackhole,train_n_Blackhole,test_n_Flooding,train_n_Flooding,test_n_Grayhole,train_n_Grayhole,test_n_Scheduling,train_n_Scheduling,test_normal_share,common_classes_present_in_test,all_common_present,missing_common
+0.6,224804,149857,124005,216061,8463,1586,633,2679,12804,1792,3952,2686,0.8274888727253314,4,True,none
+0.75,282245,92416,71048,269018,7385,2664,0,3312,11240,3356,2743,3895,0.7687846260387812,4,True,none
+0.85,320596,54065,37838,302228,5735,4314,0,3312,8897,5699,1595,5043,0.6998612780911866,4,True,none

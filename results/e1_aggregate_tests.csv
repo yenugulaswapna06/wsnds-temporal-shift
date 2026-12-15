@@ -1,0 +1,4 @@
+n,mean_diff,median_diff,n_positive,n_negative,p,floor_p,at_floor,comparison,level,n_models
+6,0.0022301764141128963,0.0013213696189390946,6,0,0.03125,0.03125,True,random vs node-disjoint,aggregate over models,6
+6,0.05227662716683149,0.05004844947731163,6,0,0.03125,0.03125,True,random vs temporal,aggregate over models,6
+6,0.050046450752718595,0.0493078759288134,6,0,0.03125,0.03125,True,node-disjoint vs temporal,aggregate over models,6

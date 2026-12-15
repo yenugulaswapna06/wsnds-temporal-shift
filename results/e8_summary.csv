@@ -1,0 +1,4 @@
+model,protocol,multiclass_macro_f1,binary_macro_f1,attack_recall,bh_vs_gh_macro_f1
+RF-balanced,node-disjoint,0.9773,0.9896,0.9799,0.9856
+RF-balanced,random,0.9783,0.9903,0.9811,0.9854
+RF-balanced,temporal,0.8841,0.9926,0.9777,0.808

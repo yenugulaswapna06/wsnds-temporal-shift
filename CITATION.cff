@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper below."
+title: "Detection Survives, Attribution Does Not: code and results"
+abstract: >-
+  Code and experimental outputs for a study of temporal distribution shift in
+  machine-learning intrusion detection on the WSN-DS benchmark, evaluating six
+  classifiers under stratified random, node-disjoint and chronological partitioning.
+authors:
+  - family-names: Swapna
+    given-names: Yenugula
+  - family-names: Kamalraj
+    given-names: T.
+  - family-names: Balakrishna
+    given-names: R.
+keywords:
+  - wireless sensor networks
+  - intrusion detection
+  - WSN-DS
+  - LEACH
+  - distribution shift
+  - evaluation methodology
+license: "[CONFIRM: licence identifier, e.g. MIT]"
+version: "1.0.0"
+date-released: "[CONFIRM: release date]"
+repository-code: "[CONFIRM: GitHub URL]"
+doi: "[CONFIRM: Zenodo DOI, minted after the first release]"
+preferred-citation:
+  type: article
+  title: >-
+    Detection Survives, Attribution Does Not: Temporal Distribution Shift in
+    Machine-Learning Intrusion Detection for LEACH-Based Wireless Sensor Networks
+  authors:
+    - family-names: Swapna
+      given-names: Yenugula
+    - family-names: Kamalraj
+      given-names: T.
+    - family-names: Balakrishna
+      given-names: R.
+  journal: "[CONFIRM: journal]"
+  year: "[CONFIRM: year]"
+  doi: "[CONFIRM: article DOI]"
