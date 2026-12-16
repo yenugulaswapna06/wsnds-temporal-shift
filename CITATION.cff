@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code or these results, please cite the paper below."
+message: "If you use this code or these results, please cite it as below."
 title: "Detection Survives, Attribution Does Not: code and results"
 abstract: >-
   Code and experimental outputs for a study of temporal distribution shift in
@@ -19,23 +19,6 @@ keywords:
   - LEACH
   - distribution shift
   - evaluation methodology
-license: "[CONFIRM: licence identifier, e.g. MIT]"
+license: MIT
+repository-code: "https://github.com/yenugulaswapna06/wsnds-temporal-shift"
 version: "1.0.0"
-date-released: "[CONFIRM: release date]"
-repository-code: "[CONFIRM: GitHub URL]"
-doi: "[CONFIRM: Zenodo DOI, minted after the first release]"
-preferred-citation:
-  type: article
-  title: >-
-    Detection Survives, Attribution Does Not: Temporal Distribution Shift in
-    Machine-Learning Intrusion Detection for LEACH-Based Wireless Sensor Networks
-  authors:
-    - family-names: Swapna
-      given-names: Yenugula
-    - family-names: Kamalraj
-      given-names: T.
-    - family-names: Balakrishna
-      given-names: R.
-  journal: "[CONFIRM: journal]"
-  year: "[CONFIRM: year]"
-  doi: "[CONFIRM: article DOI]"
