@@ -30,6 +30,8 @@ python code/E7_confusion.py      --csv /path/to/WSN-DS.csv --out ./results
 python code/E8_binary.py         --csv /path/to/WSN-DS.csv --out ./results
 python code/E9_prevalence_check.py                          --out ./results
 python code/E10_cut_and_accuracy.py --csv /path/to/WSN-DS.csv --out ./results
+python code/E11_bimodality.py       --csv /path/to/WSN-DS.csv --out ./results
+python code/export_partitions.py    --csv /path/to/WSN-DS.csv --out ./results
 python code/make_figures.py                                 --out ./results
 ```
 
@@ -63,22 +65,18 @@ unknown and are not reconstructed here. See `ENVIRONMENT.md`.
 
 These are stated plainly rather than papered over.
 
-1. **No outputs for Tables 10, 11 and the accuracy column of Table 13.** These come
-   from `E10_cut_and_accuracy.py`, whose output files are absent from the archived run.
-   Re-run that script and add its outputs before the repository is cited as complete.
-2. **No partition indices.** The cached files in `results/e8_preds/` hold `y_true` and
-   `y_pred` only. Run `code/export_partitions.py` to regenerate the exact train/test
-   indices for every protocol and seed.
-3. **No clean-room re-run.** The code here is the code that produced the results, but it
+1. **No clean-room re-run.** The code here is the code that produced the results, but it
    has not been re-executed in a fresh environment to confirm it reproduces them. Do
    this before release: run on a small `--sample` and compare against `results/`.
-4. **Environment partially unrecorded**, as above.
+2. **Environment partially unrecorded**, as above.
+3. **Figure 6 is not computed.** Its nine accuracy values are transcribed from Table 13
+   into a constant at the top of `fig6()` in `code/make_figures.py`. If Table 13 changes,
+   that constant must change with it; nothing in the pipeline enforces the match.
 
 ## Licence
 
-[CONFIRM: choose a licence for the code — MIT and BSD-3-Clause are the usual choices
-for research code, and add the corresponding LICENSE file.] The dataset carries its own
-terms; see `data/DATASETS.md`.
+The code in this repository is released under the MIT Licence; see `LICENSE`. The
+dataset carries its own terms and is not redistributed here; see `data/DATASETS.md`.
 
 ## Citation
 

@@ -7,6 +7,8 @@ Produces, in <out>/figs/, each as 300 dpi PNG and vector SVG:
   fig2_transfer_gap          per-model transfer gap
   fig3_decomposition         detection vs attribution  (NEW - Section 5.2)
   fig4_perclass_confusion    per-class recall + Blackhole flow (NEW - Section 5.3)
+  fig5_feature_drift         KS statistic and change in mean (Section 5.7)
+  fig6_published_accuracy    reported accuracy across studies (Section 5.8)
 
 Conventions applied:
   - No title inside the image. Captions belong under the figure in the manuscript.
@@ -225,6 +227,111 @@ def fig4(out):
     save(fig, out, "fig4_perclass_confusion")
 
 
+# ---------------------------------------------------------------- figure 5
+def fig5(out):
+    """Left: KS statistic with bootstrap interval. Right: change in feature mean."""
+    d = pd.read_csv(f"{out}/e4_ks_drift.csv").sort_values("ks")
+    y = np.arange(len(d))
+
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(7.2, 5.2), sharey=True,
+        gridspec_kw={"width_ratios": [1.0, 1.0], "wspace": 0.08})
+
+    # --- left: KS statistic, asymmetric error bars from the bootstrap interval
+    err = np.vstack([d.ks - d.ci_lo, d.ci_hi - d.ks])
+    hl = d.feature == "dist_CH_To_BS"           # discussed in the text
+    cols = [RED if h else BLUE for h in hl]
+    hat = ["//" if h else "" for h in hl]
+    ax1.barh(y, d.ks, color=cols, hatch=hat, edgecolor="black", linewidth=0.5)
+    ax1.errorbar(d.ks, y, xerr=err, fmt="none", ecolor="black",
+                 elinewidth=0.8, capsize=2)
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(d.feature)
+    ax1.set_xlabel("Kolmogorov–Smirnov statistic")
+    ax1.set_xlim(0, max(d.ci_hi) * 1.10)
+    ax1.grid(axis="y", visible=False)
+
+    # --- right: percentage change in mean, early to late
+    pc = d["pct_change"].values
+    cols2 = [GREEN if v >= 0 else ORANGE for v in pc]
+    hat2 = ["xx" if v >= 0 else "" for v in pc]
+    ax2.barh(y, pc, color=cols2, hatch=hat2, edgecolor="black", linewidth=0.5)
+    ax2.axvline(0, color="black", linewidth=0.8)
+    ax2.set_xlabel("Change in feature mean, early to late (%)")
+    lim = max(abs(pc.min()), abs(pc.max())) * 1.25
+    ax2.set_xlim(-lim, lim)
+    ax2.grid(axis="y", visible=False)
+    for i, v in zip(y, pc):
+        off = lim * 0.03
+        ax2.text(v + (off if v >= 0 else -off), i, f"{v:+.0f}",
+                 va="center", ha="left" if v >= 0 else "right", fontsize=7.5)
+
+    save(fig, out, "fig5_feature_drift")
+
+
+# ---------------------------------------------------------------- figure 6
+# Values transcribed from Table 13. Edit here if Table 13 changes.
+STUDIES = [
+    # label,                                   accuracy, comparable, is_this_study
+    ("Hachimi et al. (2020)",                     94.51, True,  False),
+    ("Al-Rawashdeh et al. (2024)",                99.60, True,  False),
+    ("Alsulaiman & Al-Ahmadi (2021)",             99.72, True,  False),
+    ("Almomani et al. (2016)",                    99.80, False, False),
+    ("ADASYN + XGBoost (2026)",                   99.87, True,  False),
+    ("Arabiat & Eljaafreh (2025)",               100.00, False, False),
+    ("This study, random",                        99.61, True,  True),
+    ("This study, node-disjoint",                 99.58, True,  True),
+    ("This study, temporal",                      96.10, True,  True),
+]
+BASELINE = 90.77
+
+
+def fig6(out):
+    """Reported accuracy across studies against the majority-class baseline."""
+    d = sorted(STUDIES, key=lambda r: r[1])
+    labels = [r[0] for r in d]
+    acc = np.array([r[1] for r in d])
+    comp = [r[2] for r in d]
+    mine = [r[3] for r in d]
+    y = np.arange(len(d))
+
+    fig, ax = plt.subplots(figsize=(6.6, 3.6))
+    ax.axvline(BASELINE, color=RED, linewidth=1.2, linestyle="--", zorder=1)
+    ax.text(BASELINE + 0.12, len(d) - 0.35,
+            f"majority-class baseline {BASELINE:.2f}%",
+            color=RED, fontsize=8, va="top")
+
+    for i, (a, c, m) in enumerate(zip(acc, comp, mine)):
+        ax.plot([BASELINE, a], [i, i], color=GREY, linewidth=0.8, zorder=2)
+        ax.plot(a, i, marker="s" if m else "o", markersize=6,
+                color=BLUE if m else GREY,
+                markerfacecolor=(BLUE if m else GREY) if c else "white",
+                markeredgecolor=BLUE if m else "black",
+                markeredgewidth=0.9, zorder=3)
+        ax.text(a + 0.15, i, f"{a:.2f}", va="center", fontsize=8)
+
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels)
+    ax.set_xlabel("Reported accuracy (%)")
+    ax.set_xlim(89.5, 101.2)
+    ax.grid(axis="y", visible=False)
+
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[
+        Line2D([], [], marker="o", color="none", markerfacecolor=GREY,
+               markeredgecolor="black", markersize=6, label="published study"),
+        Line2D([], [], marker="s", color="none", markerfacecolor=BLUE,
+               markeredgecolor=BLUE, markersize=6, label="present study"),
+        Line2D([], [], marker="o", color="none", markerfacecolor="white",
+               markeredgecolor="black", markersize=6,
+               label="not directly comparable"),
+    ], loc="lower right", frameon=False)
+
+    save(fig, out, "fig6_published_accuracy")
+
+
+
+# ---------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/content/drive/MyDrive/Swapna/paper1_out_v3")
@@ -234,6 +341,7 @@ def main():
     style()
     print("writing figures to", os.path.join(a.out, "figs"))
     fig1(a.out); fig2(a.out); fig3(a.out); fig4(a.out)
+    fig5(a.out); fig6(a.out)
     print("done")
 
 

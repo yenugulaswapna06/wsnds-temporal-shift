@@ -1,8 +1,9 @@
 # Which output file backs which table or figure
 
-Verified against `Paper1_Manuscript_Revised_24.docx` and the column headers of each
-output file. Items marked **absent** are not in the archived run and must be
-regenerated before the repository is cited as complete.
+Verified against `Paper1_Manuscript_Revised_27.docx` and the column headers of each
+output file. Every manuscript table and figure now has an archived source; the one
+exception is noted in the Figure 6 row, whose values are transcribed rather than read
+from a file.
 
 | Manuscript item | Source |
 |---|---|
@@ -20,12 +21,12 @@ regenerated before the repository is cited as complete.
 | Table 8a — confusion, random | `results/e7_confusion_random.csv` |
 | Table 8b — confusion, temporal | `results/e7_confusion_temporal.csv` |
 | Table 9 — Time ablation | `results/e2_ablation_summary.csv`, `results/e2_gap_tests.csv` |
-| Table 10 — cut sensitivity | `results/e3_cut_summary.csv` for macro-F1 and class composition. **Macro-recall column absent** — produced by `E10_cut_and_accuracy.py`, not archived |
-| Table 11 — per-class recall by cut | **absent** — `E10_cut_and_accuracy.py`, not archived |
+| Table 10 — cut sensitivity | `results/e3_cut_summary.csv` (macro-F1, class composition), `results/e10_cut_summary.csv` (macro-recall), `results/e10_cut_raw.csv` (per seed) |
+| Table 11 — per-class recall by cut | `results/e10_cut_per_class_summary.csv`, `results/e10_cut_per_class_raw.csv` |
 | Table 12 — distributional shifts | `results/e4_ks_drift.csv`, `results/e4_ks_pairwise_diffs.csv` |
-| Figure 5 — KS statistic and mean change | **source file absent** ← `e4_ks_drift.csv` |
-| Table 13 — published results comparison | literature values from the screening sheet. **Accuracy column for the present study absent** — `E10_cut_and_accuracy.py` Part A |
-| Figure 6 — reported accuracy across studies | **source file absent** ← Table 13 |
+| Figure 5 — KS statistic and mean change | `results/figures/fig5_feature_drift.{png,svg}` ← `e4_ks_drift.csv` |
+| Table 13 — published results comparison | literature values from the screening sheet; accuracy for the present study from `results/e10_accuracy_summary.csv` and `results/e10_accuracy_raw.csv` |
+| Figure 6 — reported accuracy across studies | `results/figures/fig6_published_accuracy.{png,svg}`. Values are **transcribed from Table 13** into a constant in `fig6()`, not read from a file |
 
 ## Supporting outputs cited in the text but not tabulated
 
@@ -39,9 +40,13 @@ regenerated before the repository is cited as complete.
 | `e2b_per_class_time_{raw,summary}.csv` | Section 5.5 — per-class effect of removing Time |
 | `e3_raw.csv`, `e3_class_composition_audit.csv` | Section 5.6 — cut sensitivity and its confound with class prevalence |
 | `e8_preds/*.npz` | Cached `y_true`/`y_pred` for the balanced random forest, so Section 5.2 can be recomputed without refitting |
+| `partitions/*.npz`, `partitions/partitions_manifest.csv` | Exact train/test indices for every protocol and seed, with per-partition checksums; the temporal partition is identical across all ten seeds |
+| `e11_cut060_per_seed.csv`, `e11_cut060_blackhole_flow.csv` | Section 5.6 — the two-mode behaviour at cut 0.60, and where Blackhole records go in each mode |
+| `e11_time_temporal_per_seed.csv`, `e11_time_blackhole_flow.csv` | Section 5.5 — Blackhole recall with and without Time, and the variance that including Time introduces |
 
 ## Missing before release
 
-1. Run `E10_cut_and_accuracy.py` and archive its outputs (Tables 10, 11, 13).
-2. Regenerate Figures 5 and 6, and archive the PNG and vector pair.
-3. Run `export_partitions.py` to produce the partition indices.
+1. A clean-room re-run on a small `--sample` to confirm the released code reproduces
+   the archived outputs.
+2. Venue, year and DOI in `README.md` and `CITATION.cff` once the paper is accepted.
+3. Wall-clock runtime of the original full run, in `README.md`.
