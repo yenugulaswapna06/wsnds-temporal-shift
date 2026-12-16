@@ -1,6 +1,6 @@
 # Which output file backs which table or figure
 
-Verified against `Paper1_Manuscript_Revised_35.docx` and the column headers of each
+Verified against `Paper1_Manuscript_Revised_36.docx` and the column headers of each
 output file. Every manuscript table and figure now has an archived source; the one
 exception is noted in the Figure 6 row, whose values are transcribed rather than read
 from a file.
@@ -45,6 +45,8 @@ from a file.
 | `partitions/*.npz`, `partitions/partitions_manifest.csv` | Exact train/test indices for every protocol and seed, with per-partition checksums; the temporal partition is identical across all ten seeds |
 | `e11_cut060_per_seed.csv`, `e11_cut060_blackhole_flow.csv` | Section 5.6 — the two-mode behaviour at cut 0.60, and where Blackhole records go in each mode |
 | `e11_time_temporal_per_seed.csv`, `e11_time_blackhole_flow.csv` | Section 5.5 — Blackhole recall with and without Time, and the variance that including Time introduces |
+| `e12_forwarding_distributions.csv`, `e12_class_separability.csv`, `e12_forwarding_histograms.csv` | Section 5.7 — the direct test of the convergence account. Forwarding ratio r = Data_Sent_To_BS / DATA_R for Blackhole and Grayhole either side of the cut, with KS distance and Bhattacharyya coefficient per period |
+| `e12b_attribution_locus_{raw,summary}.csv` | Section 5.7 — Blackhole recall split by whether the record carries a forwarding observation, computed from `e8_preds/` and `partitions/` without refitting |
 
 ## Missing before release
 
