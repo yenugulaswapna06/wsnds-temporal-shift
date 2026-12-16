@@ -1,0 +1,12 @@
+# the dataset is not redistributed - see data/DATASETS.md
+*.csv.gz
+WSN-DS*.csv
+data/*.csv
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+venv/
+*.egg-info/
