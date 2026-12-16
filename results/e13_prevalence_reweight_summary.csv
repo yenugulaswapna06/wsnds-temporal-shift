@@ -1,0 +1,7 @@
+model,gap_macro_f1,gap_macro_f1_reweighted,gap_macro_recall,gap_macro_recall_reweighted,gap_accuracy,gap_accuracy_reweighted
+DecisionTree,0.0147,0.0151,0.0298,0.0298,0.0129,0.002
+ExtraTrees,0.0932,0.0944,0.1111,0.1111,0.0348,0.0102
+HistGB-weighted,0.0743,0.0788,0.0935,0.0935,0.031,0.0077
+LinearSGD,0.0118,0.0401,0.0258,0.0258,0.0496,0.0119
+LogReg,0.0267,0.0586,0.0835,0.0835,0.0468,0.0096
+RF-balanced,0.0942,0.095,0.1115,0.1115,0.0351,0.0103
