@@ -1,0 +1,4 @@
+cut,macro_f1_mean,macro_f1_std,macro_recall_mean,macro_recall_std,attack_prevalence,normal_share,n_test
+0.6,0.8647,0.0558,0.8165,0.0549,0.169,0.831,149857
+0.75,0.8841,0.0004,0.8608,0.0005,0.2312,0.7688,92416
+0.85,0.9802,0.0004,0.9728,0.0008,0.3001,0.6999,54065
