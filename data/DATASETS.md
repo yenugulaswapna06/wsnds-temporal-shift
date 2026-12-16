@@ -12,8 +12,15 @@ article text. [CONFIRM: dataset licence or terms of use, and the canonical downl
 location, before citing a URL in the manuscript.]
 
 **File used in this study.** `WSN-DS_full_374661.csv`, 374,661 records, 19 columns.
-[CONFIRM: SHA-256 checksum of the exact file — run `sha256sum WSN-DS_full_374661.csv`
-and record it here so others can verify they hold the same copy.]
+
+```
+SHA-256  3b117105584061a9892cc37f1d63f62bf07bf7dadc9704fa14fb014cce639537
+```
+
+Anyone reproducing this work should check their copy against that hash before
+comparing results; a differently ordered or differently filtered export will not
+reproduce the partitions in `results/partitions/`.
+
 [CONFIRM: download date.]
 
 **Not redistributed here.** The dataset is not included in this repository, because its
