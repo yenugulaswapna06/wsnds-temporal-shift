@@ -29,7 +29,7 @@ Anyone reproducing this work should check their copy against that hash before
 comparing results; a differently ordered or differently filtered export will not
 reproduce the partitions in `results/partitions/`.
 
-[CONFIRM: download date.]
+**Obtained** 22 July 2026, ahead of the run that produced the archived results.
 
 **Not redistributed here.** The dataset is not included in this repository, because its
 redistribution terms are unconfirmed. Obtain it from the source above.

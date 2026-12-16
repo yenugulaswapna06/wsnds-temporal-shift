@@ -42,8 +42,12 @@ Those defaults have deliberately not been edited, so that the released code is b
 identical to the code that produced the published results.
 
 Runtime: CPU only. No GPU is used or useful — the models are tree ensembles and linear
-classifiers on a 374,661 x 15 matrix, and a GPU would sit idle. The full pipeline takes
-roughly [CONFIRM: wall-clock time of the original run] on a standard Colab CPU runtime.
+classifiers on a 374,661 x 15 matrix, and a GPU would sit idle. `wsnds_paper1_v3.py`
+took about 3 hours 50 minutes on a two-core Colab CPU runtime: `run_config.json` is
+written immediately after the data loads, and the last output of that script follows
+3h50m later. Start times for `E7`, `E8` and `E9` were not recorded, so only their
+completion times are known; the whole set of outputs archived here was written across a
+single day. Expect the figure to move with the number of cores allocated.
 
 ## Recorded environment
 
