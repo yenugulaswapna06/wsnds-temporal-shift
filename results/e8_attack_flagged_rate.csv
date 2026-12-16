@@ -1,4 +1,4 @@
 protocol,flagged_Blackhole,flagged_Grayhole,flagged_Scheduling
-node-disjoint,1.0,0.9924,0.9214
-random,1.0,0.9931,0.9258
-temporal,0.9993,0.9901,0.869
+node-disjoint,0.9999,0.9925,0.9264
+random,0.9999,0.9944,0.9331
+temporal,0.9989,0.9871,0.9175

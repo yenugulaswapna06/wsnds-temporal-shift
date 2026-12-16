@@ -1,2 +1,7 @@
 model,gap_multiclass,gap_binary,pct_of_gap_that_is_taxonomic,n,n_positive,p,at_floor,p_holm
-RF-balanced,0.0942,-0.0023,102.4216,10,10,0.002,True,0.002
+DecisionTree,0.0147,0.001,93.3386,10,10,0.002,True,0.0117
+ExtraTrees,0.0932,-0.0035,103.7802,10,10,0.002,True,0.0117
+HistGB-weighted,0.0743,-0.013,117.5113,10,10,0.002,True,0.0117
+LinearSGD,0.0118,-0.025,311.4326,10,10,0.002,True,0.0117
+LogReg,0.0267,-0.0379,241.9094,10,10,0.002,True,0.0117
+RF-balanced,0.0942,-0.0023,102.4216,10,10,0.002,True,0.0117
