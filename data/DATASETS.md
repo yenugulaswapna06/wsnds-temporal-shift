@@ -8,8 +8,16 @@ Sensors*, vol. 2016, Article ID 4731953, 2016. doi:10.1155/2016/4731953
 
 That article is open access under a Creative Commons Attribution licence. The licence
 covering the **dataset file itself** is a separate question and is not stated in the
-article text. [CONFIRM: dataset licence or terms of use, and the canonical download
-location, before citing a URL in the manuscript.]
+article text.
+
+**Where this copy came from.** The file used here was rebuilt from the parquet parts
+published at `https://github.com/sartajhajam/WSN-DS`, which were merged into a single
+CSV. That repository is a third-party mirror, not a distribution by the dataset authors.
+Checked on 16 December 2026, it contains `train.parquet`, `test.parquet`, `data/` and
+`source/`, carries **no LICENSE file**, and its README makes no statement about reuse or
+redistribution. No terms of use for the data file could therefore be established from
+either the article or this mirror, which is why the file is not redistributed below.
+Anyone reusing it should satisfy themselves about its terms independently.
 
 **File used in this study.** `WSN-DS_full_374661.csv`, 374,661 records, 19 columns.
 
