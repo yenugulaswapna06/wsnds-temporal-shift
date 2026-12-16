@@ -69,9 +69,15 @@ unknown and are not reconstructed here. See `ENVIRONMENT.md`.
 
 These are stated plainly rather than papered over.
 
-1. **No clean-room re-run.** The code here is the code that produced the results, but it
-   has not been re-executed in a fresh environment to confirm it reproduces them. Do
-   this before release: run on a small `--sample` and compare against `results/`.
+1. **Only partially re-run in a clean environment.** `E2_time_ablation` was re-executed in
+   a fresh Colab session on 16 December 2026 and reproduced five of the six classifiers to
+   floating-point precision (max difference 1.1e-16). Logistic regression differed by at
+   most 6.9e-04 macro-F1: within either run its temporal score is identical across all ten
+   seeds, the temporal partition being deterministic and the objective convex, so the
+   residual reflects an iterative solver stopping at a tolerance rather than any
+   seed-dependent behaviour. The rest of the pipeline has not been re-run this way. Doing
+   so before release remains worthwhile: run on a small `--sample` and compare against
+   `results/`.
 2. **Environment partially unrecorded**, as above.
 3. **Figure 6 is not computed.** Its nine accuracy values are transcribed from Table 13
    into a constant at the top of `fig6()` in `code/make_figures.py`. If Table 13 changes,
